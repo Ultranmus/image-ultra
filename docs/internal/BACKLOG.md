@@ -9,7 +9,7 @@ suggested fix, and the phase it's planned for. Tick `[x]` and note the date when
       `packages/react/src/locales/` were written by Claude (Fable model, rewritten after my first
       drafts); the wiring is tested (every key, placeholders, no English left), the wording isn't.
       Each file and the Localization guide say so and ask for corrections. Fix: a native speaker per
-      language (issue #5's author for zh-CN?); owner can check Hindi. Open wording questions the
+      language (issue #5's author for zh-CN?). **Hindi: owner approved the wording (2026-12-19).** Open wording questions the
       writers flagged: Redact tool name per language (zh-CN 打码, ja 目隠し, hi सेंसर, ru Маскировка…),
       Adjust = crop word / Finetune = adjust word (all languages), zh-TW 復原 vs 還原, pt-BR Tela =
       canvas and screen, nl Kader vs Lijst — _next releases_
@@ -318,7 +318,8 @@ suggested fix, and the phase it's planned for. Tick `[x]` and note the date when
   - Owner checked (2026-09-28): the wiring is right (every label lands in the right place) but the
     words aren't good translations. Not fixing — apps bring their own languages (DECISIONS #99).
   - 2026-12-19: both rewritten from scratch (Fable model, modern app-style Hindi with Devanagari
-    loanwords) and shipped in the package (DECISIONS #114) — see "Built-in languages need native
+    loanwords) and shipped in the package (DECISIONS #114). Owner checked the new Hindi in the
+    playground (2026-12-19): "good". Arabic still unreviewed — see "Built-in languages need native
     review" above.
 - [ ] **Emoji names and search are English** (owner chose backlog, 2026-09-27) — the emoji data file
       is English. Fix: an `emojiLocale` option that loads a localized emoji data file (emojibase

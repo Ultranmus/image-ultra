@@ -2,8 +2,8 @@ import type { Labels } from '../i18n';
 
 /**
  * Hindi (hi-IN) labels for the editor: pass as `labels`, or spread and override single strings.
- * Worded like today's popular photo apps in this language; not yet checked by a native speaker —
- * corrections are welcome as issues or pull requests.
+ * Worded like today's popular photo apps in Hindi and checked by a native speaker; corrections are
+ * welcome as issues or pull requests.
  *
  * @example
  * import { hiIN } from '@image-ultra/react/locales/hi-IN';

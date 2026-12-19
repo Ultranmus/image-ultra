@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={ruRU} />
  */
 export const ruRU: Labels = {
+  locale: 'ru-RU',
   filterNames: {
     vivid: 'Яркий',
     punch: 'Контрастный',
@@ -270,13 +271,11 @@ export const ruRU: Labels = {
   selectAll: 'Выделить всё',
   addToSelection: 'Добавить к выделению или убрать из него',
   panPhoto: 'Двигать фото',
-  selectedCount: (count) => {
-    const mod10 = count % 10;
-    const mod100 = count % 100;
-    if (mod10 === 1 && mod100 !== 11) return `Выделен ${count} объект`;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-      return `Выделено ${count} объекта`;
-    return `Выделено ${count} объектов`;
+  selectedCount: {
+    one: 'Выделен {count} объект',
+    few: 'Выделено {count} объекта',
+    many: 'Выделено {count} объектов',
+    other: 'Выделено {count} объекта',
   },
   resizeSelection: 'Изменить размер',
   arrange: 'Выравнивание',

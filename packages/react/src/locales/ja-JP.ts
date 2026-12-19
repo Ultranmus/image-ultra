@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={jaJP} />
  */
 export const jaJP: Labels = {
+  locale: 'ja-JP',
   filterNames: {
     vivid: 'ビビッド',
     punch: 'パンチ',

@@ -702,3 +702,16 @@ shortcuts overlay, EXIF option, copy/paste shapes).
 - Playground switch: all 18 + pseudo, `/?locale=<code>`. Docs: Localization guide "Built-in
   languages" (table, import, override, run-time switch; 4 new examples type-checked), READMEs.
   Minor changeset. BACKLOG: native review per language.
+
+## 2026-12-19 — 0.2.0 release check: plural forms (DECISIONS #116)
+
+- PR #6 merged; the Release workflow pushed `changeset-release/main` but couldn't open the PR
+  (Actions may not create PRs since the repo protection) → opened by hand as #20; DECISIONS #114
+  corrected, BACKLOG item for the owner.
+- Install check before publishing (packed 0.2.0 tarballs in a fresh create-next-app, Next 16.5):
+  `labels={zhCN}` from a Server Component built; `labels={ruRU}` failed ("Functions cannot be passed
+  directly to Client Components"). Fixed on `fix/serializable-plurals`: `PluralForms` count labels
+  picked by `Intl.PluralRules(labels.locale)`, `Labels.locale` in all 18 languages, `formatCount`
+  takes the locale; tests for plain data (structuredClone + JSON), locale tags, Russian plural
+  table; the Next example gets a Server Component `/ru` page (its build fails on a function —
+  checked). Guide: plural forms section, function caveat.

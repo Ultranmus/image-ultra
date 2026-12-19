@@ -48,6 +48,7 @@ export {
   defaultLabels,
   formatCount,
   type CountLabel,
+  type PluralForms,
   type LabelOverrides,
   type Labels,
 } from './i18n';

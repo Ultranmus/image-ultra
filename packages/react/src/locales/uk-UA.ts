@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={ukUA} />
  */
 export const ukUA: Labels = {
+  locale: 'uk-UA',
   filterNames: {
     vivid: 'Яскравий',
     punch: 'Контрастний',
@@ -270,13 +271,11 @@ export const ukUA: Labels = {
   selectAll: 'Виділити все',
   addToSelection: 'Додати до виділення або прибрати з нього',
   panPhoto: 'Рухати фото',
-  selectedCount: (count) => {
-    const mod10 = count % 10;
-    const mod100 = count % 100;
-    if (mod10 === 1 && mod100 !== 11) return `Виділено ${count} об’єкт`;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-      return `Виділено ${count} об’єкти`;
-    return `Виділено ${count} об’єктів`;
+  selectedCount: {
+    one: 'Виділено {count} об’єкт',
+    few: 'Виділено {count} об’єкти',
+    many: 'Виділено {count} об’єктів',
+    other: 'Виділено {count} об’єкта',
   },
   resizeSelection: 'Змінити розмір',
   arrange: 'Вирівнювання',

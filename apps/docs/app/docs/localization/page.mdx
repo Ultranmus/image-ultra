@@ -41,8 +41,8 @@ export function Editor({ src }: { src: string }) {
 | Arabic (right-to-left) | `@image-ultra/react/locales/ar`    | `ar`   |
 
 Each language is its own file, so your bundle holds only the ones you import (about 5 KB gzipped
-each); apps that stay in English load nothing extra. They are plain objects, so a Server Component
-can import one and pass it to the editor.
+each); apps that stay in English load nothing extra. They are plain data (no functions), so a Server
+Component can import one and pass it straight to the editor.
 
 To reword a few strings, spread the language and override them:
 
@@ -115,21 +115,28 @@ export const italian: Labels = {
 
 ## Counts and plural rules
 
-Labels with a number can be a function, so each language can use its own plural rules:
+Labels with a number can list plural forms by the language's plural category (`zero`, `one`,
+`two`, `few`, `many`, `other`). Set `locale` and the editor picks the right form with the browser's
+`Intl.PluralRules`:
 
 ```ts
 import type { LabelOverrides } from '@image-ultra/react';
 
-const plural = new Intl.PluralRules('ru');
 export const russian: LabelOverrides = {
-  selectedCount: (n) => {
-    const form = plural.select(n);
-    return `${n} ${form === 'one' ? 'объект' : form === 'few' ? 'объекта' : 'объектов'}`;
+  locale: 'ru',
+  selectedCount: {
+    one: '{count} объект',
+    few: '{count} объекта',
+    many: '{count} объектов',
+    other: '{count} объекта',
   },
 };
 ```
 
-A plain string works too: `'{count} selected'`.
+`other` is required and used for any form you leave out. A plain string works too:
+`'{count} selected'`. A function `(n) => string` also works, but only where the labels are
+created in a Client Component — Next.js can't pass a function from a Server Component. The
+built-in languages use plural forms, so they work in both.
 
 ## Right-to-left
 

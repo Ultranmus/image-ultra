@@ -108,7 +108,7 @@ export function useStoreAnnouncements(
         const was = prevUi ? idsOf(prevUi) : [];
         if (ids.join() !== was.join()) {
           if (ids.length === 0) say(l.announceNothingSelected);
-          else if (ids.length > 1) say(formatCount(l.selectedCount, ids.length));
+          else if (ids.length > 1) say(formatCount(l.selectedCount, ids.length, l.locale));
           else {
             const shape = elementsOf(s.image, s.edit, locked).find((e) => e.id === ids[0]);
             if (shape) say(l.announceSelected.replace('{name}', shapeName(shape, l)));

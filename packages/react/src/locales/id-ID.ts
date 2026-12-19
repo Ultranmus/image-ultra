@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={idID} />
  */
 export const idID: Labels = {
+  locale: 'id-ID',
   filterNames: {
     vivid: 'Semarak',
     punch: 'Mencolok',

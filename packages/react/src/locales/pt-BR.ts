@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={ptBR} />
  */
 export const ptBR: Labels = {
+  locale: 'pt-BR',
   filterNames: {
     vivid: 'Vívido',
     punch: 'Intenso',
@@ -269,7 +270,7 @@ export const ptBR: Labels = {
   selectAll: 'Selecionar tudo',
   addToSelection: 'Adicionar à seleção ou remover dela',
   panPhoto: 'Mover a foto',
-  selectedCount: (count) => (count === 1 ? `${count} selecionado` : `${count} selecionados`),
+  selectedCount: { one: '{count} selecionado', other: '{count} selecionados' },
   resizeSelection: 'Redimensionar',
   arrange: 'Alinhar',
   alignEdges: {

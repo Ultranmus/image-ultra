@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={frFR} />
  */
 export const frFR: Labels = {
+  locale: 'fr-FR',
   filterNames: {
     vivid: 'Éclatant',
     punch: 'Intense',
@@ -270,7 +271,7 @@ export const frFR: Labels = {
   selectAll: 'Tout sélectionner',
   addToSelection: 'Ajouter à la sélection ou en retirer',
   panPhoto: 'Déplacer la photo',
-  selectedCount: (count) => (count > 1 ? `${count} sélectionnés` : `${count} sélectionné`),
+  selectedCount: { one: '{count} sélectionné', other: '{count} sélectionnés' },
   resizeSelection: 'Redimensionner',
   arrange: 'Aligner',
   alignEdges: {

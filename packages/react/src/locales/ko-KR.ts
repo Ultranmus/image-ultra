@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={koKR} />
  */
 export const koKR: Labels = {
+  locale: 'ko-KR',
   filterNames: {
     vivid: '비비드',
     punch: '펀치',

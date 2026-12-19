@@ -547,7 +547,7 @@ export function AnnotateControls() {
           <div className="iu-toolgroup iu-toolgroup--end iu-annotate__actions">
             {multi && (
               <span className="iu-controlbar__count" aria-live="polite">
-                {formatCount(labels.selectedCount, members.length)}
+                {formatCount(labels.selectedCount, members.length, labels.locale)}
               </span>
             )}
             {picked?.id !== WATERMARK_ELEMENT_ID && (

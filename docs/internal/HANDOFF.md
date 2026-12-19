@@ -3,7 +3,7 @@
 **Read this first in a new session**, then `PLAN.md` → Phase 7 and `BACKLOG.md`.
 Update this file at the end of every session.
 
-## Latest (2026-12-19) — built-in languages, branch `feat/locales` (GitHub issue #5)
+## Latest (2026-12-20) — built-in languages released in 0.2.0 (GitHub issue #5)
 
 - 18 languages ship as `@image-ultra/react/locales/<code>` (DECISIONS #115, replaces #99):
   zh-CN, zh-TW, ja-JP, ko-KR, es-ES, pt-BR, fr-FR, de-DE, it-IT, nl-NL, pl-PL, ru-RU, uk-UA, tr-TR, vi-VN, id-ID, hi-IN, ar. Worded by the Fable model (owner's request); not checked by native speakers. Files: `packages/react/src/locales/*.ts` (+
@@ -12,18 +12,13 @@ Update this file at the end of every session.
   unit test fail otherwise; add it to the test's `MODULES` + `SAME_IN`, the playground switch, the guide's
   table, the README list, and — if non-Latin — the e2e loop in `i18n.spec.ts`).
 - Playground: Language switch has all of them; `/?locale=<code>` opens in one.
-- **Release status (2026-12-19):** PR #6 merged. Release workflow couldn't open the "Version
-  packages" PR (Actions may not create PRs — BACKLOG) → opened by hand as **#20** (0.2.0). The install
-  check in a fresh Next app found Server Components broke for languages with a plural function →
-  fixed on `fix/serializable-plurals` (DECISIONS #116). After that merges, the Release workflow
-  re-pushes `changeset-release/main`, updating #20; then the owner merges #20 → npm 0.2.0 → re-run
-  the fresh Next + Vite install check against npm → reply on #5.
-- **Publishing (DECISIONS #117):** npm trusted publishing, no token; `scripts/publish.ts` publishes
-  with the npm CLI (pnpm can't do OIDC). Release PRs from the Actions bot need a close + reopen to
-  start CI. 0.2.0: Version packages PR #20 merged; publish waits on the `fix/npm-trusted-publishing` PR.
-- Owner's comment on #5 (2026-12-16) promised packs "by the end of this week". Next: owner reviews
-  in the playground (especially Hindi — BACKLOG), then PR, merge, merge the "Version packages" PR
-  (minor → 0.2.0), then reply on #5 (Claude drafts).
+- **Released: 0.2.0 is on npm (2026-12-20)** for core + react, with provenance; GitHub releases
+  created; issue #5 answered. Hindi approved by the owner; the other languages still await native
+  review (BACKLOG).
+- **Publishing (DECISIONS #117):** npm trusted publishing, no token (npm "Publishing access" =
+  require 2FA, disallow tokens). `pnpm release` → `scripts/publish.ts` publishes with the npm CLI
+  (pnpm can't do OIDC). Release PRs from the Actions bot need a close + reopen to start CI.
+- Next: the next feature from `PLAN.md` / `BACKLOG.md`; open Dependabot PRs #7–#19 (41 alerts).
 
 ## Where we stopped (2026-09-26)
 

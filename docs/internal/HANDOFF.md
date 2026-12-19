@@ -18,6 +18,9 @@ Update this file at the end of every session.
   fixed on `fix/serializable-plurals` (DECISIONS #116). After that merges, the Release workflow
   re-pushes `changeset-release/main`, updating #20; then the owner merges #20 → npm 0.2.0 → re-run
   the fresh Next + Vite install check against npm → reply on #5.
+- **Publishing (DECISIONS #117):** npm trusted publishing, no token; `scripts/publish.ts` publishes
+  with the npm CLI (pnpm can't do OIDC). Release PRs from the Actions bot need a close + reopen to
+  start CI. 0.2.0: Version packages PR #20 merged; publish waits on the `fix/npm-trusted-publishing` PR.
 - Owner's comment on #5 (2026-12-16) promised packs "by the end of this week". Next: owner reviews
   in the playground (especially Hindi — BACKLOG), then PR, merge, merge the "Version packages" PR
   (minor → 0.2.0), then reply on #5 (Claude drafts).

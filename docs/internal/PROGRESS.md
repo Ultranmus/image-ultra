@@ -675,3 +675,30 @@ shortcuts overlay, EXIF option, copy/paste shapes).
   get a favicon and `apple-icon.png` (they had none) and the mark in the header. The site's display
   name is "Image Ultra" (header, page titles); package names, imports and the `image-ultra` CSS layer
   are unchanged.
+
+## 2026-12-19 — Built-in languages (8f, GitHub issue #5)
+
+- Issue #5 (kitety) asked for bundled translations; owner promised them on 2026-12-16. Researched
+  how others ship: Pintura (one object per language, own import path, spread to override),
+  Filerobot (`language` string + `translations`), tldraw / Excalidraw (loaded by code). Chose the
+  Pintura pattern = the issue's options B + C; option A (`locale="…"`) would bundle all languages or
+  need async loading (DECISIONS #115, replaces #99).
+- `packages/react/src/locales/`: zh-CN, ja-JP, es-ES, fr-FR, de-DE (new, drafted) + hi-IN, ar (moved
+  from the playground). tsup: per-language entries without `'use client'`, UTF-8 output, shared
+  `Labels` d.ts; explicit `exports` + `typesVersions`. Sizes: 4.7–5.2 KB gzip each; main entry
+  unchanged (82.4 KB).
+- Checks: `locales.test.ts` (keys, placeholders, untranslated strings with an allow-list that can't
+  go stale, plurals, export names); `check:package` (6 KB budget each, files ↔ build ↔ `exports`,
+  Node ESM + CJS import, no `'use client'`); e2e `i18n.spec.ts` walks every tool in zh-CN, ja-JP,
+  hi-IN, ar and fails on Latin words (caught "NEW バッジ" / "SALE バッジ" → fixed).
+- **Owner: "add more known languages, use the Fable model for better, modern words"** → 18
+  languages (zh-CN, zh-TW, ja-JP, ko-KR, es-ES, pt-BR, fr-FR, de-DE, it-IT, nl-NL, pl-PL, ru-RU, uk-UA, tr-TR, vi-VN, id-ID, hi-IN, ar). Six Fable agents in parallel (hi+ar; zh-CN+zh-TW+ja; ko+vi+id; es+pt+it;
+  fr+de+nl; ru+uk+pl+tr) rewrote every string, briefed on each market's app wording. Main session
+  review: the `lumber` frame (crossing lines) was "wood" in 16 languages → beams; vi Pixelate →
+  "Pixel hóa"; headers say "not yet checked by a native speaker" (the brief's "Reviewed for…"
+  overstated it). `SAME_IN` allow-lists recomputed (genuine loanwords only); per-language budget
+  6 → 7 KB (uk-UA 5.8 KB). e2e walks 8 non-Latin languages. 94 unit, 163 playground e2e, 38 docs
+  e2e green.
+- Playground switch: all 18 + pseudo, `/?locale=<code>`. Docs: Localization guide "Built-in
+  languages" (table, import, override, run-time switch; 4 new examples type-checked), READMEs.
+  Minor changeset. BACKLOG: native review per language.

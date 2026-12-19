@@ -3,8 +3,10 @@
  *
  * 1. publint — package.json fields and files are right for publishing.
  * 2. "Are the types wrong" — every entry point resolves, with types, in every TS setup.
- * 3. Size budget — gzip sizes may not grow past the limits below without a decision.
- * 4. SSR import — both packages import in plain Node (no `window`, no `document`).
+ * 3. Size budget — gzip sizes may not grow past the limits below without a decision. Each built-in
+ *    language (`@image-ultra/react/locales/*`) has its own budget and never counts toward the main one.
+ * 4. SSR import — both packages import in plain Node (no `window`, no `document`); languages are plain
+ *    data without `'use client'`, so a Server Component can import one.
  * 5. No `any` in the published types.
  *
  * TypeScript, run directly by Node 24 (type stripping).
@@ -24,6 +26,8 @@ interface PackageCheck {
   budgets: { label: string; files: (file: string) => boolean; max: number }[];
   /** Entry points that aren't JavaScript (types don't apply). */
   skipTypes?: string[];
+  /** Gzip budget for each file in `dist/locales` (one built-in language each), in bytes. */
+  localeBudget?: number;
 }
 
 const PACKAGES: PackageCheck[] = [
@@ -41,6 +45,8 @@ const PACKAGES: PackageCheck[] = [
       { label: 'CSS', files: (f) => f.endsWith('.css'), max: 12 * KB },
     ],
     skipTypes: ['./styles.css'],
+    // Cyrillic and Devanagari take 2–3 bytes a letter: Ukrainian is the largest (5.8 KB, 2026-12-19).
+    localeBudget: 7 * KB,
   },
 ];
 
@@ -84,9 +90,42 @@ for (const pkg of PACKAGES) {
     });
   }
 
+  if (pkg.localeBudget) {
+    const max = pkg.localeBudget;
+    const locales = readdirSync(join(dist, 'locales')).filter((f) => f.endsWith('.js'));
+    const sizes = locales.map((f) => gzipSync(readFileSync(join(dist, 'locales', f))).length);
+    const largest = Math.max(...sizes);
+    const label = `${pkg.name}: ${locales.length} languages, largest ${(largest / KB).toFixed(1)} KB gzip (budget ${max / KB} KB each)`;
+    step(label, () => {
+      const over = locales.filter((_, i) => (sizes[i] ?? 0) > max);
+      if (!locales.length) throw new Error('no languages built');
+      if (over.length) throw new Error(`over budget: ${over.join(', ')}`);
+    });
+
+    step(`${pkg.name}: every language file is built and in \`exports\``, () => {
+      const sources = readdirSync(join(dir, 'src', 'locales'))
+        .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'))
+        .map((f) => f.slice(0, -'.ts'.length))
+        .sort();
+      const built = locales.map((f) => f.slice(0, -'.js'.length)).sort();
+      const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as {
+        exports: Record<string, unknown>;
+      };
+      const exported = Object.keys(manifest.exports)
+        .filter((key) => key.startsWith('./locales/'))
+        .map((key) => key.slice('./locales/'.length))
+        .sort();
+      if (sources.join() !== built.join() || sources.join() !== exported.join())
+        throw new Error(
+          `src: ${sources.join(', ')}\nbuilt: ${built.join(', ')}\nexports: ${exported.join(', ')}`,
+        );
+    });
+  }
+
   step(`${pkg.name}: no \`any\` in the published types`, () => {
     const hits: string[] = [];
-    for (const file of readdirSync(dist).filter((f) => /\.d\.c?ts$/.test(f))) {
+    const typeFiles = readdirSync(dist, { recursive: true, encoding: 'utf8' });
+    for (const file of typeFiles.filter((f) => /\.d\.c?ts$/.test(f))) {
       readFileSync(join(dist, file), 'utf8')
         .split('\n')
         .forEach((line, i) => {
@@ -114,6 +153,13 @@ step('SSR: both packages import in plain Node (ESM + CJS)', () => {
     const state = core.parseEditState(JSON.parse(JSON.stringify(core.createEditState())));
     if (state.version !== core.EDIT_STATE_VERSION) throw new Error('parseEditState');
     if (typeof react.ImageEditor !== 'object' && typeof react.ImageEditor !== 'function') throw new Error('ImageEditor');
+    // Languages: plain objects in both formats, without the Client Component marker.
+    const { readFileSync } = await import('node:fs');
+    const { zhCN } = await import('${join(root, 'packages/react/dist/locales/zh-CN.js')}');
+    const { deDE } = require('${join(root, 'packages/react/dist/locales/de-DE.cjs')}');
+    if (typeof zhCN?.undo !== 'string' || typeof deDE?.undo !== 'string') throw new Error('locales');
+    const head = readFileSync('${join(root, 'packages/react/dist/locales/zh-CN.js')}', 'utf8').slice(0, 40);
+    if (head.includes('use client')) throw new Error("a language is marked 'use client'");
   `;
   run(process.execPath, ['--input-type=module', '-e', script], join(root, 'packages/react'));
 });

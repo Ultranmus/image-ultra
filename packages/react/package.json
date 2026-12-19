@@ -23,6 +23,13 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "locales/*": [
+        "./dist/locales/*.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
@@ -32,6 +39,186 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./locales/ar": {
+      "import": {
+        "types": "./dist/locales/ar.d.ts",
+        "default": "./dist/locales/ar.js"
+      },
+      "require": {
+        "types": "./dist/locales/ar.d.cts",
+        "default": "./dist/locales/ar.cjs"
+      }
+    },
+    "./locales/de-DE": {
+      "import": {
+        "types": "./dist/locales/de-DE.d.ts",
+        "default": "./dist/locales/de-DE.js"
+      },
+      "require": {
+        "types": "./dist/locales/de-DE.d.cts",
+        "default": "./dist/locales/de-DE.cjs"
+      }
+    },
+    "./locales/es-ES": {
+      "import": {
+        "types": "./dist/locales/es-ES.d.ts",
+        "default": "./dist/locales/es-ES.js"
+      },
+      "require": {
+        "types": "./dist/locales/es-ES.d.cts",
+        "default": "./dist/locales/es-ES.cjs"
+      }
+    },
+    "./locales/fr-FR": {
+      "import": {
+        "types": "./dist/locales/fr-FR.d.ts",
+        "default": "./dist/locales/fr-FR.js"
+      },
+      "require": {
+        "types": "./dist/locales/fr-FR.d.cts",
+        "default": "./dist/locales/fr-FR.cjs"
+      }
+    },
+    "./locales/hi-IN": {
+      "import": {
+        "types": "./dist/locales/hi-IN.d.ts",
+        "default": "./dist/locales/hi-IN.js"
+      },
+      "require": {
+        "types": "./dist/locales/hi-IN.d.cts",
+        "default": "./dist/locales/hi-IN.cjs"
+      }
+    },
+    "./locales/id-ID": {
+      "import": {
+        "types": "./dist/locales/id-ID.d.ts",
+        "default": "./dist/locales/id-ID.js"
+      },
+      "require": {
+        "types": "./dist/locales/id-ID.d.cts",
+        "default": "./dist/locales/id-ID.cjs"
+      }
+    },
+    "./locales/it-IT": {
+      "import": {
+        "types": "./dist/locales/it-IT.d.ts",
+        "default": "./dist/locales/it-IT.js"
+      },
+      "require": {
+        "types": "./dist/locales/it-IT.d.cts",
+        "default": "./dist/locales/it-IT.cjs"
+      }
+    },
+    "./locales/ja-JP": {
+      "import": {
+        "types": "./dist/locales/ja-JP.d.ts",
+        "default": "./dist/locales/ja-JP.js"
+      },
+      "require": {
+        "types": "./dist/locales/ja-JP.d.cts",
+        "default": "./dist/locales/ja-JP.cjs"
+      }
+    },
+    "./locales/ko-KR": {
+      "import": {
+        "types": "./dist/locales/ko-KR.d.ts",
+        "default": "./dist/locales/ko-KR.js"
+      },
+      "require": {
+        "types": "./dist/locales/ko-KR.d.cts",
+        "default": "./dist/locales/ko-KR.cjs"
+      }
+    },
+    "./locales/nl-NL": {
+      "import": {
+        "types": "./dist/locales/nl-NL.d.ts",
+        "default": "./dist/locales/nl-NL.js"
+      },
+      "require": {
+        "types": "./dist/locales/nl-NL.d.cts",
+        "default": "./dist/locales/nl-NL.cjs"
+      }
+    },
+    "./locales/pl-PL": {
+      "import": {
+        "types": "./dist/locales/pl-PL.d.ts",
+        "default": "./dist/locales/pl-PL.js"
+      },
+      "require": {
+        "types": "./dist/locales/pl-PL.d.cts",
+        "default": "./dist/locales/pl-PL.cjs"
+      }
+    },
+    "./locales/pt-BR": {
+      "import": {
+        "types": "./dist/locales/pt-BR.d.ts",
+        "default": "./dist/locales/pt-BR.js"
+      },
+      "require": {
+        "types": "./dist/locales/pt-BR.d.cts",
+        "default": "./dist/locales/pt-BR.cjs"
+      }
+    },
+    "./locales/ru-RU": {
+      "import": {
+        "types": "./dist/locales/ru-RU.d.ts",
+        "default": "./dist/locales/ru-RU.js"
+      },
+      "require": {
+        "types": "./dist/locales/ru-RU.d.cts",
+        "default": "./dist/locales/ru-RU.cjs"
+      }
+    },
+    "./locales/tr-TR": {
+      "import": {
+        "types": "./dist/locales/tr-TR.d.ts",
+        "default": "./dist/locales/tr-TR.js"
+      },
+      "require": {
+        "types": "./dist/locales/tr-TR.d.cts",
+        "default": "./dist/locales/tr-TR.cjs"
+      }
+    },
+    "./locales/uk-UA": {
+      "import": {
+        "types": "./dist/locales/uk-UA.d.ts",
+        "default": "./dist/locales/uk-UA.js"
+      },
+      "require": {
+        "types": "./dist/locales/uk-UA.d.cts",
+        "default": "./dist/locales/uk-UA.cjs"
+      }
+    },
+    "./locales/vi-VN": {
+      "import": {
+        "types": "./dist/locales/vi-VN.d.ts",
+        "default": "./dist/locales/vi-VN.js"
+      },
+      "require": {
+        "types": "./dist/locales/vi-VN.d.cts",
+        "default": "./dist/locales/vi-VN.cjs"
+      }
+    },
+    "./locales/zh-CN": {
+      "import": {
+        "types": "./dist/locales/zh-CN.d.ts",
+        "default": "./dist/locales/zh-CN.js"
+      },
+      "require": {
+        "types": "./dist/locales/zh-CN.d.cts",
+        "default": "./dist/locales/zh-CN.cjs"
+      }
+    },
+    "./locales/zh-TW": {
+      "import": {
+        "types": "./dist/locales/zh-TW.d.ts",
+        "default": "./dist/locales/zh-TW.js"
+      },
+      "require": {
+        "types": "./dist/locales/zh-TW.d.cts",
+        "default": "./dist/locales/zh-TW.cjs"
       }
     },
     "./styles.css": "./dist/styles.css",

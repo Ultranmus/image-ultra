@@ -2,9 +2,78 @@ export const metadata = { title: 'Languages and right-to-left' };
 
 # Languages and right-to-left
 
-The editor ships in English. Every piece of text it shows — buttons, tooltips, history steps,
-screen-reader announcements, filter and sticker names — is a typed **label** you can replace.
-There are no bundled translations: your app provides its own, in whatever languages it supports.
+The editor is in English by default. Every piece of text it shows — buttons, tooltips, history
+steps, screen-reader announcements, filter and sticker names — is a typed **label** you can replace.
+Eighteen languages come built in; for any other, your app provides its own labels.
+
+## Built-in languages
+
+Import a language and pass it as `labels`:
+
+```tsx
+import { ImageEditor } from '@image-ultra/react';
+import { zhCN } from '@image-ultra/react/locales/zh-CN';
+
+export function Editor({ src }: { src: string }) {
+  return <ImageEditor src={src} labels={zhCN} />;
+}
+```
+
+| Language               | Import path                        | Export |
+| ---------------------- | ---------------------------------- | ------ |
+| Chinese (Simplified)   | `@image-ultra/react/locales/zh-CN` | `zhCN` |
+| Chinese (Traditional)  | `@image-ultra/react/locales/zh-TW` | `zhTW` |
+| Japanese               | `@image-ultra/react/locales/ja-JP` | `jaJP` |
+| Korean                 | `@image-ultra/react/locales/ko-KR` | `koKR` |
+| Spanish                | `@image-ultra/react/locales/es-ES` | `esES` |
+| Portuguese (Brazil)    | `@image-ultra/react/locales/pt-BR` | `ptBR` |
+| French                 | `@image-ultra/react/locales/fr-FR` | `frFR` |
+| German                 | `@image-ultra/react/locales/de-DE` | `deDE` |
+| Italian                | `@image-ultra/react/locales/it-IT` | `itIT` |
+| Dutch                  | `@image-ultra/react/locales/nl-NL` | `nlNL` |
+| Polish                 | `@image-ultra/react/locales/pl-PL` | `plPL` |
+| Russian                | `@image-ultra/react/locales/ru-RU` | `ruRU` |
+| Ukrainian              | `@image-ultra/react/locales/uk-UA` | `ukUA` |
+| Turkish                | `@image-ultra/react/locales/tr-TR` | `trTR` |
+| Vietnamese             | `@image-ultra/react/locales/vi-VN` | `viVN` |
+| Indonesian             | `@image-ultra/react/locales/id-ID` | `idID` |
+| Hindi                  | `@image-ultra/react/locales/hi-IN` | `hiIN` |
+| Arabic (right-to-left) | `@image-ultra/react/locales/ar`    | `ar`   |
+
+Each language is its own file, so your bundle holds only the ones you import (about 5 KB gzipped
+each); apps that stay in English load nothing extra. They are plain objects, so a Server Component
+can import one and pass it to the editor.
+
+To reword a few strings, spread the language and override them:
+
+```tsx
+import { ImageEditor } from '@image-ultra/react';
+import { zhCN } from '@image-ultra/react/locales/zh-CN';
+
+export function Editor({ src }: { src: string }) {
+  return <ImageEditor src={src} labels={{ ...zhCN, done: '保存并退出' }} />;
+}
+```
+
+To switch languages at run time, keep the ones you offer in a map:
+
+```tsx
+import { ImageEditor, type Labels } from '@image-ultra/react';
+import { deDE } from '@image-ultra/react/locales/de-DE';
+import { jaJP } from '@image-ultra/react/locales/ja-JP';
+
+const languages: Record<string, Labels | undefined> = { en: undefined, de: deDE, ja: jaJP };
+
+export function Editor({ src, locale }: { src: string; locale: string }) {
+  const labels = languages[locale];
+  return <ImageEditor src={src} {...(labels && { labels })} />;
+}
+```
+
+The translations follow the wording of today's popular photo apps in each language, but not all
+have been checked by native speakers yet. If a word reads
+wrong, override it as above — and please [open an issue or pull
+request](https://github.com/Ultranmus/image-ultra/issues) so everyone gets the fix.
 
 ## Change a few labels
 
@@ -33,15 +102,16 @@ including new ones added in later versions:
 import { defaultLabels, type Labels } from '@image-ultra/react';
 
 // Start from the English labels, then translate each one.
-export const german: Labels = {
+export const italian: Labels = {
   ...defaultLabels,
-  done: 'Fertig',
-  cancel: 'Abbrechen',
+  done: 'Fine',
+  cancel: 'Annulla',
   // …
 };
 ```
 
-`defaultLabels` is the English set, handy as a template.
+`defaultLabels` is the English set, handy as a template; a built-in language
+(`import { frFR } from '@image-ultra/react/locales/fr-FR'`) is a good one when yours is close to it.
 
 ## Counts and plural rules
 
@@ -64,7 +134,12 @@ A plain string works too: `'{count} selected'`.
 ## Right-to-left
 
 ```tsx
-<ImageEditor dir="rtl" labels={arabic} />
+import { ImageEditor } from '@image-ultra/react';
+import { ar } from '@image-ultra/react/locales/ar';
+
+export function Editor({ src }: { src: string }) {
+  return <ImageEditor src={src} dir="rtl" labels={ar} />;
+}
 ```
 
 `dir` mirrors the layout: the tool rail moves to the right, rows run right to left, arrow keys

@@ -1,6 +1,6 @@
 {
   "name": "@image-ultra/react",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Premium, fully typed image editor component for React and Next.js.",
   "license": "MIT",
   "author": "Ultranmus",

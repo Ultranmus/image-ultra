@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={plPL} />
  */
 export const plPL: Labels = {
+  locale: 'pl-PL',
   filterNames: {
     vivid: 'Żywy',
     punch: 'Wyrazisty',
@@ -270,13 +271,11 @@ export const plPL: Labels = {
   selectAll: 'Zaznacz wszystko',
   addToSelection: 'Dodaj do zaznaczenia lub usuń z niego',
   panPhoto: 'Przesuwaj zdjęcie',
-  selectedCount: (count) => {
-    const mod10 = count % 10;
-    const mod100 = count % 100;
-    if (count === 1) return `Zaznaczono ${count} element`;
-    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14))
-      return `Zaznaczono ${count} elementy`;
-    return `Zaznaczono ${count} elementów`;
+  selectedCount: {
+    one: 'Zaznaczono {count} element',
+    few: 'Zaznaczono {count} elementy',
+    many: 'Zaznaczono {count} elementów',
+    other: 'Zaznaczono {count} elementu',
   },
   resizeSelection: 'Zmień rozmiar',
   arrange: 'Wyrównaj',

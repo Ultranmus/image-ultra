@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={viVN} />
  */
 export const viVN: Labels = {
+  locale: 'vi-VN',
   filterNames: {
     vivid: 'Sống động',
     punch: 'Rực rỡ',

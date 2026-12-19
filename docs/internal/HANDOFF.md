@@ -12,6 +12,12 @@ Update this file at the end of every session.
   unit test fail otherwise; add it to the test's `MODULES` + `SAME_IN`, the playground switch, the guide's
   table, the README list, and — if non-Latin — the e2e loop in `i18n.spec.ts`).
 - Playground: Language switch has all of them; `/?locale=<code>` opens in one.
+- **Release status (2026-12-19):** PR #6 merged. Release workflow couldn't open the "Version
+  packages" PR (Actions may not create PRs — BACKLOG) → opened by hand as **#20** (0.2.0). The install
+  check in a fresh Next app found Server Components broke for languages with a plural function →
+  fixed on `fix/serializable-plurals` (DECISIONS #116). After that merges, the Release workflow
+  re-pushes `changeset-release/main`, updating #20; then the owner merges #20 → npm 0.2.0 → re-run
+  the fresh Next + Vite install check against npm → reply on #5.
 - Owner's comment on #5 (2026-12-16) promised packs "by the end of this week". Next: owner reviews
   in the playground (especially Hindi — BACKLOG), then PR, merge, merge the "Version packages" PR
   (minor → 0.2.0), then reply on #5 (Claude drafts).

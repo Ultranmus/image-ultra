@@ -5,6 +5,16 @@ suggested fix, and the phase it's planned for. Tick `[x]` and note the date when
 
 ## Open
 
+- [x] **Release workflow can't open the "Version packages" PR** (found 2026-12-19, 0.2.0) — the repo
+      setting "Allow GitHub Actions to create and approve pull requests" is off (since the 2026-10-01
+      repo protection, DECISIONS #114), so `changesets/action` pushes `changeset-release/main` and
+      then fails. Workaround used for 0.2.0: open the PR by hand (#20). Fix: owner turns the setting
+      on (Settings → Actions → General → Workflow permissions), or keep opening it by hand — _fixed
+      2026-12-19: owner turned the setting on_
+- [x] **Languages with a plural function broke in Server Components** (found 2026-12-19 by the 0.2.0
+      install check in a fresh Next app) — Fix: plural forms + `Labels.locale` (DECISIONS #116);
+      Next example builds a Server Component page with `ruRU` — _fixed 2026-12-19, before publishing_
+
 - [ ] **Built-in languages need native review** (8f, 2026-12-19) — the 18 files in
       `packages/react/src/locales/` were written by Claude (Fable model, rewritten after my first
       drafts); the wiring is tested (every key, placeholders, no English left), the wording isn't.

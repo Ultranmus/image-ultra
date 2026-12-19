@@ -11,16 +11,47 @@ import type {
   WatermarkPosition,
 } from '@image-ultra/core/internal';
 
-/** A label with a number in it: a template with `{count}`, or a function for plural rules. */
-export type CountLabel = string | ((count: number) => string);
+/**
+ * Plural forms of a label, keyed by the language's plural category (`Intl.PluralRules`: `zero`,
+ * `one`, `two`, `few`, `many`, `other`); each may contain `{count}`. `other` is required and used
+ * for any category that isn't given. Plain data, so it can be passed from a Server Component.
+ *
+ * @example
+ * { one: '{count} объект выбран', few: '{count} объекта выбрано', many: '{count} объектов выбрано', other: '{count} объекта выбрано' }
+ */
+export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 
-/** Fills a `CountLabel` for `count`. */
-export function formatCount(label: CountLabel, count: number): string {
-  return typeof label === 'function' ? label(count) : label.replace('{count}', String(count));
+/**
+ * A label with a number in it: a template with `{count}`, plural forms picked by the language's
+ * rules (see `Labels.locale`), or a function. Prefer the first two: a function can't be passed from
+ * a Server Component to the editor.
+ */
+export type CountLabel = string | PluralForms | ((count: number) => string);
+
+/** Fills a `CountLabel` for `count`; `locale` (BCP 47, default English) chooses the plural form. */
+export function formatCount(label: CountLabel, count: number, locale?: string): string {
+  if (typeof label === 'function') return label(count);
+  let template: string;
+  if (typeof label === 'string') template = label;
+  else {
+    let category: Intl.LDMLPluralRule = 'other';
+    try {
+      category = new Intl.PluralRules(locale ?? 'en').select(count);
+    } catch {
+      // An unknown locale tag: fall back to `other`.
+    }
+    template = label[category] ?? label.other;
+  }
+  return template.replaceAll('{count}', String(count));
 }
 
 /** Every user-facing string. Pass a partial object to `labels` to translate or rename. */
 export interface Labels {
+  /**
+   * The labels' language as a BCP 47 tag (`'ru-RU'`), used to pick plural forms (`PluralForms`).
+   * Built-in languages set it; leave it out for English.
+   */
+  locale?: string;
   /** Built-in filter names, by preset id (`FILTER_PRESETS`). */
   filterNames: Record<string, string>;
   /** Built-in Resize size names, by id (`SIZE_PRESETS`). */
@@ -201,8 +232,8 @@ export interface Labels {
   addToSelection: string;
   panPhoto: string;
   /**
-   * `{count}` = number of selected shapes. A function gets the number, for languages whose wording
-   * changes with it (plurals): `(n) => …`.
+   * `{count}` = number of selected shapes. For languages whose wording changes with the number, give
+   * plural forms (`{ one, few, many, other }`, chosen by `locale`) or a function `(n) => …`.
    */
   selectedCount: CountLabel;
   resizeSelection: string;
@@ -653,7 +684,8 @@ export const defaultLabels: Labels = {
 
 /** Labels that are groups (tool names, filter names…): overrides merge into them key by key. */
 type NestedKey = {
-  [K in keyof Labels]: Labels[K] extends string | ((...args: never[]) => string) ? never : K;
+  // Plain strings, count labels (plural forms are one value, not a group) and `locale` are leaves.
+  [K in keyof Labels]-?: NonNullable<Labels[K]> extends CountLabel ? never : K;
 }[keyof Labels];
 
 /** Any subset of `Labels`, also inside groups: pass to `labels` to translate or rename text. */

@@ -285,9 +285,12 @@ const SAME_IN: Record<string, string[]> = {
 };
 
 type Flat = Map<string, unknown>;
+/** Label paths → values; `locale` is left out, plural forms (`selectedCount`) count as one value. */
 const flatten = (value: object, prefix = '', out: Flat = new Map()): Flat => {
   for (const [key, item] of Object.entries(value)) {
-    if (item && typeof item === 'object') flatten(item, `${prefix}${key}.`, out);
+    if (!prefix && key === 'locale') continue;
+    if (item && typeof item === 'object' && key !== 'selectedCount')
+      flatten(item, `${prefix}${key}.`, out);
     else out.set(`${prefix}${key}`, item);
   }
   return out;
@@ -298,6 +301,16 @@ const english = flatten(defaultLabels);
 
 describe.each(Object.entries(LOCALES))('%s', (code, labels) => {
   const flat = flatten(labels);
+
+  it('is plain data, so a Server Component can pass it to the editor (no functions)', () => {
+    expect(() => structuredClone(labels)).not.toThrow();
+    expect(JSON.parse(JSON.stringify(labels))).toEqual(labels);
+  });
+
+  it('names its language in `locale` (used for plural rules)', () => {
+    expect(labels.locale).toBe(code);
+    expect(() => new Intl.PluralRules(code)).not.toThrow();
+  });
 
   it('has exactly the English keys (groups included)', () => {
     expect([...flat.keys()].sort()).toEqual([...english.keys()].sort());
@@ -327,9 +340,11 @@ describe.each(Object.entries(LOCALES))('%s', (code, labels) => {
   });
 
   it('writes the count into the count label (1 and 2 may be words, as in Arabic)', () => {
-    for (const count of [1, 2]) expect(formatCount(labels.selectedCount, count)).not.toBe('');
-    for (const count of [0, 5, 11, 100])
-      expect(formatCount(labels.selectedCount, count)).toContain(String(count));
+    const format = (count: number) => formatCount(labels.selectedCount, count, labels.locale);
+    for (const count of [1, 2]) expect(format(count)).not.toBe('');
+    for (const count of [0, 5, 11, 21, 22, 100, 101])
+      expect(format(count)).toContain(String(count));
+    expect(format(5)).not.toContain('{count}');
   });
 });
 

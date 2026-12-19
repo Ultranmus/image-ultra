@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={hiIN} />
  */
 export const hiIN: Labels = {
+  locale: 'hi-IN',
   filterNames: {
     vivid: 'विविड',
     punch: 'पंच',
@@ -269,7 +270,7 @@ export const hiIN: Labels = {
   selectAll: 'सभी चुनें',
   addToSelection: 'चुने गए आइटम में जोड़ें या उनसे हटाएं',
   panPhoto: 'फ़ोटो खिसकाएं',
-  selectedCount: (count) => (count === 1 ? '1 चुना गया' : `${count} चुने गए`),
+  selectedCount: { one: '{count} चुना गया', other: '{count} चुने गए' },
   resizeSelection: 'साइज़ बदलें',
   arrange: 'अलाइन करें',
   alignEdges: {

@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={trTR} />
  */
 export const trTR: Labels = {
+  locale: 'tr-TR',
   filterNames: {
     vivid: 'Canlı',
     punch: 'Çarpıcı',
@@ -270,7 +271,7 @@ export const trTR: Labels = {
   selectAll: 'Tümünü seç',
   addToSelection: 'Seçime ekle veya seçimden çıkar',
   panPhoto: 'Fotoğrafı kaydır',
-  selectedCount: (count) => `${count} öğe seçildi`,
+  selectedCount: '{count} öğe seçildi',
   resizeSelection: 'Yeniden boyutlandır',
   arrange: 'Hizala',
   alignEdges: {

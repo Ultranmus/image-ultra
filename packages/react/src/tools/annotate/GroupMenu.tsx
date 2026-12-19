@@ -72,7 +72,7 @@ export function GroupMenu({
           onPointerDown={(event) => event.stopPropagation()}
         >
           <Menu.Label className="iu-contextmenu__label">
-            {formatCount(labels.selectedCount, ids.length)}
+            {formatCount(labels.selectedCount, ids.length, labels.locale)}
           </Menu.Label>
           <Menu.Item className="iu-menu__item" onSelect={() => copySelection(store, labels)}>
             {labels.copy}

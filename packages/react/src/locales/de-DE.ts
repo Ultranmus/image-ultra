@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={deDE} />
  */
 export const deDE: Labels = {
+  locale: 'de-DE',
   filterNames: {
     vivid: 'Brillant',
     punch: 'Knallig',

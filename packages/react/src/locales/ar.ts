@@ -11,6 +11,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={ar} />
  */
 export const ar: Labels = {
+  locale: 'ar',
   filterNames: {
     vivid: 'حيوي',
     punch: 'نابض',
@@ -269,13 +270,13 @@ export const ar: Labels = {
   selectAll: 'تحديد الكل',
   addToSelection: 'إضافة إلى التحديد أو إزالة منه',
   panPhoto: 'تحريك الصورة',
-  selectedCount: (count) => {
-    if (count === 1) return 'تم تحديد عنصر واحد';
-    if (count === 2) return 'تم تحديد عنصرين';
-    const rest = count % 100;
-    if (count === 0 || (rest >= 3 && rest <= 10)) return `تم تحديد ${count} عناصر`;
-    if (rest >= 11) return `تم تحديد ${count} عنصراً`;
-    return `تم تحديد ${count} عنصر`;
+  selectedCount: {
+    zero: 'تم تحديد {count} عناصر',
+    one: 'تم تحديد عنصر واحد',
+    two: 'تم تحديد عنصرين',
+    few: 'تم تحديد {count} عناصر',
+    many: 'تم تحديد {count} عنصراً',
+    other: 'تم تحديد {count} عنصر',
   },
   resizeSelection: 'تغيير الحجم',
   arrange: 'محاذاة',

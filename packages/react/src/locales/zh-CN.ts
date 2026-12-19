@@ -10,6 +10,7 @@ import type { Labels } from '../i18n';
  * <ImageEditor labels={zhCN} />
  */
 export const zhCN: Labels = {
+  locale: 'zh-CN',
   filterNames: {
     vivid: '鲜艳',
     punch: '浓郁',

@@ -13,7 +13,9 @@ non-destructive and serializable, so you can store it as JSON and open it again 
 - **Fast**: WebGL2 rendering with a Canvas2D fallback. Tested with 48MP photos on desktop and iPhone.
 - **Themeable**: plain CSS variables (`--iu-*`) in a CSS layer; dark, light or follow the OS.
 - **Accessible**: keyboard and screen-reader support, reduced motion, tested with axe (WCAG 2.2 AA).
-- **Any language**: every string is a typed label; right-to-left layouts.
+- **Any language**: 18 built in (Chinese, Japanese, Korean, Spanish, Portuguese, French, German,
+  Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Vietnamese, Indonesian, Hindi, Arabic…),
+  every string a typed label for the rest; right-to-left layouts.
 - **Next.js ready**: SSR-safe, ships as a Client Component.
 
 MIT licensed.
@@ -182,7 +184,19 @@ without `!important`.
 
 ## Languages
 
-English is built in. Pass `labels` to translate or rename any text; pass the full `Labels` type
+English is the default. Eighteen more languages are built in, each its own import (about 5 KB
+gzipped, loaded only if you import it): `zh-CN`, `zh-TW`, `ja-JP`, `ko-KR`, `es-ES`, `pt-BR`,
+`fr-FR`, `de-DE`, `it-IT`, `nl-NL`, `pl-PL`, `ru-RU`, `uk-UA`, `tr-TR`, `vi-VN`, `id-ID`, `hi-IN`, `ar`.
+
+```tsx
+import { ImageEditor } from '@image-ultra/react';
+import { zhCN } from '@image-ultra/react/locales/zh-CN';
+
+<ImageEditor labels={zhCN} />;
+<ImageEditor labels={{ ...zhCN, done: '保存并退出' }} />; // change single strings
+```
+
+For any other language, pass `labels` to translate or rename any text; pass the full `Labels` type
 to have TypeScript catch missing strings. Counts can be functions for plural rules.
 
 ```tsx

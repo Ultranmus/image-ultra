@@ -12,8 +12,24 @@ import {
   type ThemeMode,
 } from '@image-ultra/react';
 import { DevPanel } from './DevPanel';
-import { arabicLabels } from './locales/ar';
-import { hindiLabels } from './locales/hi';
+import { ar } from '@image-ultra/react/locales/ar';
+import { deDE } from '@image-ultra/react/locales/de-DE';
+import { esES } from '@image-ultra/react/locales/es-ES';
+import { frFR } from '@image-ultra/react/locales/fr-FR';
+import { hiIN } from '@image-ultra/react/locales/hi-IN';
+import { idID } from '@image-ultra/react/locales/id-ID';
+import { itIT } from '@image-ultra/react/locales/it-IT';
+import { jaJP } from '@image-ultra/react/locales/ja-JP';
+import { koKR } from '@image-ultra/react/locales/ko-KR';
+import { nlNL } from '@image-ultra/react/locales/nl-NL';
+import { plPL } from '@image-ultra/react/locales/pl-PL';
+import { ptBR } from '@image-ultra/react/locales/pt-BR';
+import { ruRU } from '@image-ultra/react/locales/ru-RU';
+import { trTR } from '@image-ultra/react/locales/tr-TR';
+import { ukUA } from '@image-ultra/react/locales/uk-UA';
+import { viVN } from '@image-ultra/react/locales/vi-VN';
+import { zhCN } from '@image-ultra/react/locales/zh-CN';
+import { zhTW } from '@image-ultra/react/locales/zh-TW';
 import { pseudoLabels } from './pseudoLabels';
 
 // `undefined` = the built-in plum brand accent (tuned per theme); the rest test `themeOverrides`.
@@ -21,21 +37,77 @@ const ACCENTS = [undefined, '#ff5a1f', '#10b981', '#0ea5e9', '#f43f5e'] as const
 const THEMES: ThemeMode[] = ['dark', 'light', 'auto'];
 type Frame = 'full' | 'tablet' | 'phone';
 // Demo of the `stickers` prop: the app's own stickers come first in the Sticker tool.
-const LANGUAGES = ['english', 'hindi', 'arabic', 'pseudo'] as const;
+// The package's built-in languages (`@image-ultra/react/locales/*`), plus the pseudo-locale test.
+const LANGUAGES = [
+  'en',
+  'zh-CN',
+  'zh-TW',
+  'ja-JP',
+  'ko-KR',
+  'es-ES',
+  'pt-BR',
+  'fr-FR',
+  'de-DE',
+  'it-IT',
+  'nl-NL',
+  'pl-PL',
+  'ru-RU',
+  'uk-UA',
+  'tr-TR',
+  'vi-VN',
+  'id-ID',
+  'hi-IN',
+  'ar',
+  'pseudo',
+] as const;
 type Language = (typeof LANGUAGES)[number];
 const LANGUAGE_NAMES: Record<Language, string> = {
-  english: 'English',
-  hindi: 'हिन्दी (Hindi)',
-  arabic: 'العربية (Arabic)',
+  en: 'English',
+  'zh-CN': '简体中文 (Chinese, Simplified)',
+  'zh-TW': '繁體中文 (Chinese, Traditional)',
+  'ja-JP': '日本語 (Japanese)',
+  'ko-KR': '한국어 (Korean)',
+  'es-ES': 'Español (Spanish)',
+  'pt-BR': 'Português (Portuguese, Brazil)',
+  'fr-FR': 'Français (French)',
+  'de-DE': 'Deutsch (German)',
+  'it-IT': 'Italiano (Italian)',
+  'nl-NL': 'Nederlands (Dutch)',
+  'pl-PL': 'Polski (Polish)',
+  'ru-RU': 'Русский (Russian)',
+  'uk-UA': 'Українська (Ukrainian)',
+  'tr-TR': 'Türkçe (Turkish)',
+  'vi-VN': 'Tiếng Việt (Vietnamese)',
+  'id-ID': 'Bahasa Indonesia (Indonesian)',
+  'hi-IN': 'हिन्दी (Hindi)',
+  ar: 'العربية (Arabic)',
   pseudo: 'Pseudo ⟦test⟧',
 };
 /** Labels per language (`undefined` = the built-in English). */
 const LANGUAGE_LABELS: Record<Language, LabelOverrides | undefined> = {
-  english: undefined,
-  hindi: hindiLabels,
-  arabic: arabicLabels,
+  en: undefined,
+  'zh-CN': zhCN,
+  'zh-TW': zhTW,
+  'ja-JP': jaJP,
+  'ko-KR': koKR,
+  'es-ES': esES,
+  'pt-BR': ptBR,
+  'fr-FR': frFR,
+  'de-DE': deDE,
+  'it-IT': itIT,
+  'nl-NL': nlNL,
+  'pl-PL': plPL,
+  'ru-RU': ruRU,
+  'uk-UA': ukUA,
+  'tr-TR': trTR,
+  'vi-VN': viVN,
+  'id-ID': idID,
+  'hi-IN': hiIN,
+  ar,
   pseudo: pseudoLabels,
 };
+const isLanguage = (value: string | null): value is Language =>
+  (LANGUAGES as readonly (string | null)[]).includes(value);
 const DIRECTIONS = ['auto', 'ltr', 'rtl'] as const;
 type Direction = (typeof DIRECTIONS)[number];
 const IMAGES = { sample: '/sample.jpg', 'broken URL': '/does-not-exist.jpg', empty: undefined };
@@ -61,16 +133,19 @@ export default function PlaygroundPage() {
   const [metadata, setMetadata] = useState<'strip' | 'keep' | 'keep + GPS'>('strip');
   // Phones: the settings sit behind a button so the editor gets the screen.
   const [settingsOpen, setSettingsOpen] = useState(false);
-  // Language switch; `/?locale=pseudo` starts in the pseudo-locale (every label wrapped in ⟦ ⟧,
-  // which shows any text that can't be translated). Arabic and right-to-left come in 7.6b / 7.6c.
-  const urlPseudo = useSyncExternalStore(
+  // Language switch; `/?locale=<code>` starts in that language (e.g. `zh-CN`). `pseudo` wraps every
+  // label in ⟦ ⟧, which shows any text that can't be translated.
+  const urlLanguage = useSyncExternalStore(
     noSubscribe,
-    () => new URLSearchParams(window.location.search).get('locale') === 'pseudo',
-    () => false,
+    () => {
+      const code = new URLSearchParams(window.location.search).get('locale');
+      return isLanguage(code) ? code : null;
+    },
+    () => null,
   );
   const [pickedLanguage, setLanguage] = useState<Language | null>(null);
   const [direction, setDirection] = useState<Direction>('auto');
-  const language: Language = pickedLanguage ?? (urlPseudo ? 'pseudo' : 'english');
+  const language: Language = pickedLanguage ?? urlLanguage ?? 'en';
   // Direction "auto" follows the language (Arabic reads right-to-left).
   const editorDir = dirFor(direction, language);
 
@@ -264,5 +339,5 @@ function imageChoice(src: string | undefined): ImageChoice {
 /** The editor's `dir` for the playground's Direction choice (`undefined` = inherit the page's). */
 function dirFor(direction: Direction, language: Language): 'ltr' | 'rtl' | undefined {
   if (direction !== 'auto') return direction;
-  return language === 'arabic' ? 'rtl' : undefined;
+  return language === 'ar' ? 'rtl' : undefined;
 }

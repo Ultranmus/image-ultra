@@ -715,3 +715,12 @@ shortcuts overlay, EXIF option, copy/paste shapes).
   takes the locale; tests for plain data (structuredClone + JSON), locale tags, Russian plural
   table; the Next example gets a Server Component `/ru` page (its build fails on a function —
   checked). Guide: plural forms section, function caveat.
+
+## 2026-12-20 — 0.2.0 published (DECISIONS #117)
+
+- npm 404s: the old `NPM_TOKEN` stopped working → trusted publishing set up on npmjs.com (the
+  first attempt wasn't actually saved), `NPM_TOKEN` deleted. PR #24: the npm CLI publishes
+  (pnpm has no OIDC). PR #25: no `setup-node` `registry-url` (its `.npmrc` held a broken
+  `${NODE_AUTH_TOKEN}`), `npm publish --loglevel verbose`.
+- Release run published `@image-ultra/core@0.2.0` and `@image-ultra/react@0.2.0` with provenance;
+  GitHub releases created. Owner locked npm publishing access (2FA, no tokens) and replied on #5.

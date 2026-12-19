@@ -5,7 +5,7 @@ Update this file at the end of every session.
 
 ## Latest (2026-12-19) — built-in languages, branch `feat/locales` (GitHub issue #5)
 
-- 18 languages ship as `@image-ultra/react/locales/<code>` (DECISIONS #114, replaces #99):
+- 18 languages ship as `@image-ultra/react/locales/<code>` (DECISIONS #115, replaces #99):
   zh-CN, zh-TW, ja-JP, ko-KR, es-ES, pt-BR, fr-FR, de-DE, it-IT, nl-NL, pl-PL, ru-RU, uk-UA, tr-TR, vi-VN, id-ID, hi-IN, ar. Worded by the Fable model (owner's request); not checked by native speakers. Files: `packages/react/src/locales/*.ts` (+
   `locales.test.ts`); tsup builds one entry per file (no `'use client'`); `package.json` `exports`
   lists each — **adding a language = add the file + its `exports` entry** (`check:package` and the
@@ -71,7 +71,7 @@ Update this file at the end of every session.
   functions, `filterPresets` / `sizePresets` props, pseudo-locale e2e (`/?locale=pseudo`).
 - **7.6b RTL — done** (DECISIONS #98): `dir` prop, logical CSS, rows mirror, sliders/photo stay LTR,
   RTL canvas text; owner's additions: playground dropdown toolbar, Hindi + Arabic, Direction.
-- **7.6c — done** (DECISIONS #99, since replaced by #114 — seven languages ship now): the package ships English only; apps add languages via `labels`
+- **7.6c — done** (DECISIONS #99, since replaced by #115 — 18 languages ship now): the package ships English only; apps add languages via `labels`
   - `dir`. Phase 7.6 is complete.
 
 ## Phase 7.7 — Perf (in progress; plan approved in PLAN.md, commit after each step)

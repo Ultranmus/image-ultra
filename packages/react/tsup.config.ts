@@ -5,7 +5,7 @@ import { defineConfig } from 'tsup';
 const dtsCompilerOptions = { ignoreDeprecations: '6.0' };
 
 // Built-in languages: one file each (`src/locales/<code>.ts` → `@image-ultra/react/locales/<code>`),
-// so an app's bundle holds only the languages it imports (DECISIONS #114).
+// so an app's bundle holds only the languages it imports (DECISIONS #115).
 const locales = Object.fromEntries(
   readdirSync('src/locales')
     .filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))

@@ -247,7 +247,7 @@ LICENSE is MIT ("image-ultra contributors"); bundles today: core 49 KB + react 8
       package checks, examples; changesets "Version packages" PR, npm publish with provenance on
       merge. Owner sets up: GitHub repo, npm account + `@image-ultra` org, publish token (or npm
       trusted publishing).
-- [x] **8f Built-in languages** (GitHub issue #5, 2026-12-19, DECISIONS #114 replaces #99):
+- [x] **8f Built-in languages** (GitHub issue #5, 2026-12-19, DECISIONS #115 replaces #99):
       18 languages at `@image-ultra/react/locales/<code>` (zh-CN, zh-TW, ja-JP, ko-KR, es-ES, pt-BR, fr-FR, de-DE, it-IT, nl-NL, pl-PL, ru-RU, uk-UA, tr-TR, vi-VN, id-ID, hi-IN, ar), one import each, 4.4–5.8 KB
       gzip per language, nothing extra for English-only apps; worded by the Fable model. Unit + package + e2e checks;
       Localization guide "Built-in languages"; minor changeset. Owner reviews in the playground,

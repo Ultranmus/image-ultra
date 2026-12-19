@@ -682,7 +682,7 @@ shortcuts overlay, EXIF option, copy/paste shapes).
   how others ship: Pintura (one object per language, own import path, spread to override),
   Filerobot (`language` string + `translations`), tldraw / Excalidraw (loaded by code). Chose the
   Pintura pattern = the issue's options B + C; option A (`locale="…"`) would bundle all languages or
-  need async loading (DECISIONS #114, replaces #99).
+  need async loading (DECISIONS #115, replaces #99).
 - `packages/react/src/locales/`: zh-CN, ja-JP, es-ES, fr-FR, de-DE (new, drafted) + hi-IN, ar (moved
   from the playground). tsup: per-language entries without `'use client'`, UTF-8 output, shared
   `Labels` d.ts; explicit `exports` + `typesVersions`. Sizes: 4.7–5.2 KB gzip each; main entry

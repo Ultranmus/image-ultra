@@ -318,7 +318,7 @@ suggested fix, and the phase it's planned for. Tick `[x]` and note the date when
   - Owner checked (2026-09-28): the wiring is right (every label lands in the right place) but the
     words aren't good translations. Not fixing — apps bring their own languages (DECISIONS #99).
   - 2026-12-19: both rewritten from scratch (Fable model, modern app-style Hindi with Devanagari
-    loanwords) and shipped in the package (DECISIONS #114). Owner checked the new Hindi in the
+    loanwords) and shipped in the package (DECISIONS #115). Owner checked the new Hindi in the
     playground (2026-12-19): "good". Arabic still unreviewed — see "Built-in languages need native
     review" above.
 - [ ] **Emoji names and search are English** (owner chose backlog, 2026-09-27) — the emoji data file

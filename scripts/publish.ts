@@ -64,6 +64,9 @@ try {
         '--access',
         'public',
         ...(dryRun ? ['--dry-run'] : ['--provenance']),
+        // npm logs trusted-publishing (OIDC) failures only at verbose level, then just says 404.
+        '--loglevel',
+        'verbose',
       ],
       { cwd: root, stdio: 'inherit' },
     );

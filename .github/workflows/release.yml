@@ -34,7 +34,7 @@ jobs:
           commit-message: 'chore: version packages'
         env:
           # The action uses this workflow's own GitHub token by default.
-          # Trusted publishing (set up on npmjs.com after the first release) needs no token;
-          # until then an npm token in the NPM_TOKEN secret works too.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # npm: trusted publishing (OIDC, `id-token: write` above; set up on npmjs.com for both
+          # packages, workflow `release.yml`) — no npm token secret. `pnpm release` publishes with
+          # the npm CLI, because pnpm can't do OIDC (scripts/publish.ts, DECISIONS #117).
           NPM_CONFIG_PROVENANCE: 'true'

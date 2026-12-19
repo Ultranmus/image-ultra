@@ -16,7 +16,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "changeset": "changeset",
-    "release": "pnpm build && changeset publish",
+    "release": "pnpm build && node scripts/publish.ts",
     "e2e": "turbo run e2e",
     "check:package": "node scripts/check-package.ts",
     "bench": "pnpm build && pnpm --filter playground bench"

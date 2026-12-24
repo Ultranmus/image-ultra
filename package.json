@@ -22,17 +22,17 @@
     "bench": "pnpm build && pnpm --filter playground bench"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
-    "@changesets/cli": "^3.0.3",
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.63.0",
-    "eslint": "^10.11.0",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "jiti": "^2.7.0",
-    "prettier": "^3.9.9",
-    "publint": "^0.3.24",
-    "turbo": "^2.11.3",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "turbo": "^2.11.17",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.70.1"
+    "typescript-eslint": "^8.76.0"
   }
 }
